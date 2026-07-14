@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Narodiya Projects</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+
+<!--
+  These admin-only styles are kept inline to avoid cluttering style.css
+  with rules the public site never uses. Move to a separate admin.css
+  file if this grows further.
+-->
+<style>
+  .admin-wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: 'Work Sans', sans-serif; }
+  .admin-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+  .admin-card h2 { margin-top: 0; }
+  .admin-form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .admin-form-row input, .admin-form-row textarea, .admin-form-row select {
+    flex: 1; min-width: 160px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+  }
+  .admin-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .admin-table th, .admin-table td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+  .admin-btn { padding: 8px 16px; border: none; border-radius: 4px; background: #1a1a1a; color: #fff; cursor: pointer; }
+  .admin-btn--danger { background: #c1121f; }
+  .admin-btn--small { padding: 4px 10px; font-size: 12px; }
+  #loginError, #dashboardError { color: #c1121f; margin-top: 8px; }
+  .status-pill { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #eee; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="admin-wrap">
+
+  <!-- ============ LOGIN VIEW ============ -->
+  <div id="loginView" class="admin-card">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <div class="admin-form-row">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="admin-btn">Log in</button>
+      <p id="loginError"></p>
+    </form>
+  </div>
+
+  <!-- ============ DASHBOARD VIEW (hidden until logged in) ============ -->
+  <div id="dashboardView" class="hidden">
+    <div class="admin-card" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">Narodiya Projects — Admin</h2>
+      <button id="logoutBtn" class="admin-btn admin-btn--small admin-btn--danger">Log out</button>
+    </div>
+
+    <!-- Equipment management -->
+    <div class="admin-card">
+      <h2>Equipment</h2>
+
+      <form id="equipmentForm">
+        <input type="hidden" name="_id">
+        <div class="admin-form-row">
+          <input type="text" name="code" placeholder="Code (e.g. UNIT / 04)" required>
+          <input type="text" name="name" placeholder="Machine name" required>
+          <select name="status">
+            <option value="AVAILABLE">Available</option>
+            <option value="ON RENT">On rent</option>
+            <option value="MAINTENANCE">Maintenance</option>
+          </select>
+        </div>
+        <div class="admin-form-row">
+          <textarea name="description" placeholder="Description" rows="2" required></textarea>
+        </div>
+        <div class="admin-form-row">
+          <input type="text" name="spec1Label" placeholder="Spec 1 label (e.g. Dig depth)">
+          <input type="text" name="spec1Value" placeholder="Spec 1 value">
+          <input type="text" name="spec2Label" placeholder="Spec 2 label (e.g. Bucket capacity)">
+          <input type="text" name="spec2Value" placeholder="Spec 2 value">
+        </div>
+        <button type="submit" class="admin-btn" id="equipmentSubmitBtn">Add machine</button>
+        <button type="button" class="admin-btn admin-btn--small" id="equipmentCancelEdit" style="display:none;">Cancel edit</button>
+      </form>
+
+      <table class="admin-table">
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="equipmentTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Quote requests -->
+    <div class="admin-card">
+      <h2>Quote Requests</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Date</th><th>Name</th><th>Phone</th><th>Equipment</th><th>Location</th><th>Status</th></tr>
+        </thead>
+        <tbody id="quotesTableBody"></tbody>
+      </table>
+    </div>
+
+    <p id="dashboardError"></p>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
